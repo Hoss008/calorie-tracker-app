@@ -1,4 +1,10 @@
-import { SafeAreaView, StyleSheet, Text, View, TouchableOpacity } from "react-native";
+import {
+  SafeAreaView,
+  StyleSheet,
+  Text,
+  View,
+  TouchableOpacity,
+} from "react-native";
 
 export default function Index() {
   return (
@@ -9,9 +15,8 @@ export default function Index() {
 
       {/* 2. UI OVERLAY (SafeAreaView keeps buttons out of notches) */}
       <SafeAreaView style={styles.overlay}>
-        
         {/* Header */}
-        <View style={styles.header}>
+        {/* <View style={styles.header}>
           <TouchableOpacity style={styles.iconCircle}>
             <Text style={styles.iconText}>←</Text>
           </TouchableOpacity>
@@ -19,21 +24,30 @@ export default function Index() {
           <TouchableOpacity style={styles.iconCircle}>
             <Text style={styles.iconText}>⋯</Text>
           </TouchableOpacity>
+        </View> */}
+
+        <View style={styles.header}>
+          <Text style={styles.headerTitle}>Scanner</Text>
         </View>
 
         {/* Reticle Centered in the remaining space */}
         <View style={styles.reticleContainer}>
           <View style={styles.reticleFrame}>
             <View style={[styles.reticleCorner, styles.reticleCornerTopLeft]} />
-            <View style={[styles.reticleCorner, styles.reticleCornerTopRight]} />
-            <View style={[styles.reticleCorner, styles.reticleCornerBottomLeft]} />
-            <View style={[styles.reticleCorner, styles.reticleCornerBottomRight]} />
+            <View
+              style={[styles.reticleCorner, styles.reticleCornerTopRight]}
+            />
+            <View
+              style={[styles.reticleCorner, styles.reticleCornerBottomLeft]}
+            />
+            <View
+              style={[styles.reticleCorner, styles.reticleCornerBottomRight]}
+            />
           </View>
         </View>
 
         {/* Bottom Section */}
         <View style={styles.bottomSection}>
-          
           {/* <View style={styles.toolPalette}>
             <View style={styles.activeTool}>
               <Text style={styles.activeToolText}>🍎 Scan food</Text>
@@ -56,7 +70,6 @@ export default function Index() {
               <View style={styles.shutterInner} />
             </View>
           </View>
-
         </View>
       </SafeAreaView>
     </View>
@@ -79,7 +92,7 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingHorizontal: 20,
     marginTop: 10,
   },
@@ -102,6 +115,7 @@ const styles = StyleSheet.create({
     fontFamily: "Avenir Next",
     fontWeight: "700",
     letterSpacing: 0.5,
+    textAlign: "center",
   },
   reticleContainer: {
     flex: 1,
@@ -109,8 +123,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   reticleFrame: {
-    width: 280,
-    height: 280,
+    width: 380,
+    height: 380,
+    marginTop: -60,
     position: "relative",
   },
   reticleCorner: {
