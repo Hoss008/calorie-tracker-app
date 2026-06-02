@@ -5,6 +5,7 @@ import {
   View,
   TouchableOpacity,
 } from "react-native";
+import { Link } from "expo-router";
 
 export default function Index() {
   return (
@@ -66,9 +67,14 @@ export default function Index() {
               <Text style={styles.flashIcon}>⚡︎</Text>
             </TouchableOpacity>
 
-            <View style={styles.shutterContainer}>
-              <View style={styles.shutterInner} />
-            </View>
+            <Link href="/macros" asChild>
+              <TouchableOpacity
+                style={styles.shutterContainer}
+                activeOpacity={0.85}
+              >
+                <View style={styles.shutterInner} />
+              </TouchableOpacity>
+            </Link>
           </View>
         </View>
       </SafeAreaView>
